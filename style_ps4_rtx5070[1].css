@@ -1,0 +1,453 @@
+/*
+  PS4 5.05 Host — visual redesign only.
+  Original HTML, button labels, links, onclick handlers, payload names and JS stay untouched.
+  Background file and placement intentionally preserved:
+  img.jpg / center / cover / fixed / no-repeat.
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-image: url('img.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: #080d18;
+    color: #ffffff;
+    text-align: center;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 18px 12px 24px;
+    color: #f4f7ff;
+    background: linear-gradient(180deg, rgba(3, 8, 20, .48), rgba(3, 8, 20, .72));
+}
+
+h1 {
+    color: #f5f8ff;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: .35px;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, .95);
+}
+
+a {
+    text-decoration: none;
+}
+
+hr {
+    width: 92%;
+    max-width: 1050px;
+    height: 1px;
+    border: 0;
+    background: linear-gradient(90deg, transparent, rgba(66, 155, 255, .9), transparent);
+}
+
+/* Keep the original menu and loading visibility rules. */
+#progress { display: block; }
+#menu { display: block; }
+#crypto { display: none; }
+#tools { display: none; }
+#lnx { display: none; }
+#mods { display: none; }
+
+/* Main panels: presentation only; no menu content or actions are changed. */
+#menu,
+#mods {
+    width: 96%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 15px 12px 24px;
+    border: 1px solid rgba(118, 178, 255, .25);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(7, 20, 43, .79), rgba(5, 11, 25, .74));
+    box-shadow: 0 16px 45px rgba(0, 0, 0, .38), inset 0 1px rgba(255, 255, 255, .07);
+}
+
+/* Section headings keep their original wording and order. */
+#menu h1,
+#mods h1 {
+    color: #eaf3ff;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 13px rgba(30, 137, 255, .42);
+    margin: 22px auto 13px;
+    padding: 8px 18px;
+    display: table;
+    border-bottom: 2px solid #1687ff;
+}
+
+/* Buttons retain their original classes and onclick handlers. */
+.btn {
+    --button-accent: #1687ff;
+    position: relative;
+    display: inline-block;
+    width: 227px;
+    height: 46px;
+    margin: 8px 5px;
+    padding: 0 12px 0 45px;
+    border: 1px solid rgba(126, 184, 255, .30);
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgba(18, 48, 88, .98), rgba(7, 24, 49, .98));
+    color: #f7faff;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: .15px;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .08);
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+/* Small built-in symbols: no external icon files or libraries required. */
+.btn::before {
+    content: "✦";
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    border-radius: 8px;
+    background: var(--button-accent);
+    color: #06152a;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(22, 135, 255, .28);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--button-accent);
+    background: linear-gradient(145deg, rgba(27, 66, 117, .99), rgba(9, 31, 62, .99));
+    box-shadow: 0 9px 22px rgba(0, 0, 0, .38), 0 0 13px rgba(22, 135, 255, .18);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-onln {
+    --button-accent: #25d49a;
+    background: linear-gradient(145deg, rgba(7, 78, 62, .98), rgba(4, 37, 35, .98));
+}
+
+.btn-onln::before { content: "↗"; }
+
+.btn-toolbox {
+    --button-accent: #ff7958;
+    background: linear-gradient(145deg, rgba(111, 39, 33, .98), rgba(48, 17, 23, .98));
+}
+
+.btn-toolbox::before { content: "▦"; }
+
+.btn-multi {
+    --button-accent: #f4c34e;
+    background: linear-gradient(145deg, rgba(103, 76, 19, .98), rgba(48, 35, 12, .98));
+}
+
+.btn-multi::before { content: "◆"; }
+
+/* Original main payload buttons — icon and accent only. */
+button[onclick*="load_goldhenbeta"],
+button[onclick*="load_goldhen23"] { --button-accent: #f4c64e; }
+button[onclick*="load_goldhenbeta"]::before,
+button[onclick*="load_goldhen23"]::before { content: "★"; }
+
+button[onclick*="load_binloader"] { --button-accent: #62bdff; }
+button[onclick*="load_binloader"]::before { content: "⇧"; }
+
+button[onclick*="load_todex"] { --button-accent: #aa9aff; }
+button[onclick*="load_todex"]::before { content: "⚙"; }
+
+button[onclick*="load_dumper"] { --button-accent: #54b9ff; }
+button[onclick*="load_dumper"]::before { content: "▣"; }
+
+button[onclick*="load_ftp"] { --button-accent: #50d9cb; }
+button[onclick*="load_ftp"]::before { content: "⇄"; }
+
+button[onclick*="load_app2usb"] { --button-accent: #4bd0a5; }
+button[onclick*="load_app2usb"]::before { content: "▤"; }
+
+button[onclick*="load_dbackup"] { --button-accent: #8cb8ff; }
+button[onclick*="load_dbackup"]::before { content: "↓"; }
+
+button[onclick*="load_dbrestore"] { --button-accent: #8cb8ff; }
+button[onclick*="load_dbrestore"]::before { content: "↑"; }
+
+button[onclick*="load_enablebUpdates"] { --button-accent: #4bd49b; }
+button[onclick*="load_enablebUpdates"]::before { content: "✓"; }
+
+button[onclick*="load_disableUpdates"] { --button-accent: #ff8585; }
+button[onclick*="load_disableUpdates"]::before { content: "⊘"; }
+
+button[onclick*="load_kernelDump"] { --button-accent: #ffa365; }
+button[onclick*="load_kernelDump"]::before { content: "⌘"; }
+
+button[onclick*="load_ps4debug"] { --button-accent: #a69aff; }
+button[onclick*="load_ps4debug"]::before { content: "⌁"; }
+
+button[onclick*="load_rifRen"] { --button-accent: #d5a0ff; }
+button[onclick*="load_rifRen"]::before { content: "⇆"; }
+
+button[onclick*="load_ren"] { --button-accent: #75caff; }
+button[onclick*="load_ren"]::before { content: "▣"; }
+
+button[onclick*="load_webrte"] { --button-accent: #f5ca68; }
+button[onclick*="load_webrte"]::before { content: "⌘"; }
+
+button[onclick*="mods_group"] { --button-accent: #ff9c69; }
+button[onclick*="mods_group"]::before { content: "♜"; }
+
+button[onclick*="load_parental"] { --button-accent: #ff91aa; }
+button[onclick*="load_parental"]::before { content: "♙"; }
+
+button[onclick*="load_toolbox"] { --button-accent: #ff7958; }
+button[onclick*="load_toolbox"]::before { content: "▦"; }
+
+button[onclick*="load_fanthreshold"] { --button-accent: #65dce9; }
+button[onclick*="load_fanthreshold"]::before { content: "❄"; }
+
+/* Original online game-mod buttons. */
+#mods button[onclick*="load_arabicGuy"],
+#mods button[onclick*="load_Lamance"],
+#mods button[onclick*="load_WildeModz"] { --button-accent: #ff9c69; }
+
+#mods button[onclick*="load_arabicGuy"]::before,
+#mods button[onclick*="load_Lamance"]::before,
+#mods button[onclick*="load_WildeModz"]::before { content: "♜"; }
+
+#mods button[onclick*="load_Oysters"] { --button-accent: #e8c477; }
+#mods button[onclick*="load_Oysters"]::before { content: "★"; }
+
+#mods button[onclick*="load_menu"] { --button-accent: #82baff; }
+#mods button[onclick*="load_menu"]::before { content: "←"; }
+
+/* Temperature selector remains the same control and keeps its values. */
+#tempC {
+    min-width: 62px;
+    padding: 7px 9px;
+    border: 1px solid rgba(112, 174, 255, .48);
+    border-radius: 8px;
+    background: rgba(5, 17, 37, .95);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Keep the original acknowledgements and links, just improve their appearance. */
+body > h1:last-of-type {
+    margin-top: 38px !important;
+    font-size: 14px;
+    line-height: 2;
+    color: #d4e2f8;
+}
+
+body > h1:last-of-type a {
+    color: #75bdff !important;
+}
+
+/* Small-screen styling; no buttons or sections are removed. */
+@media screen and (max-width: 600px) {
+    body { padding: 10px 5px 18px; }
+    #menu, #mods { width: 99%; padding: 10px 4px 18px; }
+    .btn { max-width: 96%; margin: 6px 2px; }
+    h1 { font-size: 21px; }
+}
+
+
+/* ================================================================
+   RTX 5070 // FUSION CORE EDITION
+   Visual layer only. No HTML, JavaScript, labels, links or handlers.
+   Kept intentionally compatible with older PS4 browser engines.
+   ================================================================ */
+:root {
+    --gpu-cyan: #62f4ff;
+    --gpu-blue: #258bff;
+    --gpu-violet: #9b72ff;
+    --gpu-white: #effaff;
+    --gpu-dark: #050914;
+}
+
+html {
+    color: var(--gpu-white);
+    background-color: #030711;
+}
+
+body {
+    position: relative;
+    padding-top: 22px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(34, 128, 255, .23), transparent 48%),
+        radial-gradient(ellipse at 5% 48%, rgba(36, 226, 255, .10), transparent 34%),
+        radial-gradient(ellipse at 95% 58%, rgba(145, 86, 255, .12), transparent 34%),
+        linear-gradient(180deg, rgba(1, 5, 15, .58), rgba(1, 5, 15, .80));
+}
+
+/* GPU-core title treatment */
+#msgs {
+    display: inline-block;
+    margin: 8px auto 13px;
+    padding: 13px 28px;
+    color: #f4fdff;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+    border: 1px solid rgba(98, 244, 255, .52);
+    border-radius: 5px 17px 5px 17px;
+    background: linear-gradient(115deg, rgba(5, 19, 37, .94), rgba(11, 28, 58, .88) 48%, rgba(31, 17, 66, .91));
+    box-shadow: 0 0 10px rgba(43, 205, 255, .28), 0 0 32px rgba(35, 116, 255, .22), inset 0 0 22px rgba(61, 181, 255, .10);
+    text-shadow: 0 0 9px rgba(98, 244, 255, .72), 0 2px 4px #000;
+}
+
+hr {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(98,244,255,.12), #45dfff, #8b78ff, rgba(98,244,255,.12), transparent);
+    box-shadow: 0 0 12px rgba(48, 198, 255, .42);
+}
+
+/* Main host panels — metallic GPU shroud / glass core */
+#menu, #mods {
+    position: relative;
+    overflow: hidden;
+    width: 96%;
+    max-width: 1220px;
+    padding: 20px 14px 28px;
+    border: 1px solid rgba(98, 222, 255, .40);
+    border-radius: 7px 22px 7px 22px;
+    background:
+        linear-gradient(135deg, rgba(8, 22, 43, .96), rgba(4, 10, 24, .94) 48%, rgba(18, 13, 42, .95));
+    box-shadow: 0 0 0 1px rgba(119, 106, 255, .12),
+                0 14px 42px rgba(0, 0, 0, .58),
+                0 0 28px rgba(28, 157, 255, .16),
+                inset 0 1px rgba(255,255,255,.13),
+                inset 0 0 34px rgba(37, 143, 255, .07);
+}
+
+#menu::before, #mods::before {
+    content: "";
+    display: block;
+    height: 3px;
+    margin: -20px -14px 18px;
+    background: linear-gradient(90deg, transparent, #46eaff 18%, #367fff 52%, #a47aff 82%, transparent);
+    box-shadow: 0 0 13px rgba(65, 218, 255, .72);
+}
+
+#menu h1, #mods h1 {
+    display: table;
+    margin: 23px auto 15px;
+    padding: 8px 25px 9px;
+    color: #f2fcff !important;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(98, 225, 255, .38);
+    border-left: 3px solid var(--gpu-cyan);
+    border-right: 3px solid var(--gpu-violet);
+    border-radius: 3px 12px 3px 12px;
+    background: linear-gradient(100deg, rgba(14, 75, 112, .36), rgba(20, 28, 66, .55), rgba(82, 44, 130, .28));
+    box-shadow: 0 0 16px rgba(42, 171, 255, .12), inset 0 0 15px rgba(74, 201, 255, .07);
+    text-shadow: 0 0 10px rgba(81, 220, 255, .55);
+}
+
+/* Buttons become precision-cut GPU control keys */
+.btn {
+    --button-accent: #52eaff;
+    position: relative;
+    width: 227px;
+    height: 49px;
+    margin: 8px 5px;
+    padding: 0 12px 0 45px;
+    color: #f5fcff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .45px;
+    border: 1px solid rgba(107, 205, 255, .48);
+    border-radius: 5px 13px 5px 13px;
+    background: linear-gradient(115deg, rgba(15, 49, 79, .99), rgba(7, 19, 39, .99) 58%, rgba(27, 24, 62, .99));
+    box-shadow: 0 5px 13px rgba(0,0,0,.42),
+                0 0 9px rgba(35, 161, 255, .12),
+                inset 0 1px rgba(255,255,255,.15),
+                inset 0 -2px rgba(0,0,0,.35);
+    text-shadow: 0 1px 3px #000;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.btn::before {
+    left: 9px;
+    top: 9px;
+    width: 29px;
+    height: 29px;
+    line-height: 29px;
+    color: #04101e;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 4px 9px 4px 9px;
+    background: linear-gradient(145deg, #b7fbff, var(--button-accent) 55%, #398fff);
+    box-shadow: 0 0 8px var(--button-accent), inset 0 1px rgba(255,255,255,.75);
+}
+
+.btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    color: #ffffff;
+    border-color: var(--button-accent);
+    background: linear-gradient(115deg, rgba(19, 76, 112, 1), rgba(9, 28, 56, 1) 58%, rgba(45, 31, 91, 1));
+    box-shadow: 0 8px 20px rgba(0,0,0,.48), 0 0 15px var(--button-accent), inset 0 0 15px rgba(76, 205, 255, .12);
+}
+
+.btn:active {
+    transform: translateY(1px) scale(.99);
+    box-shadow: 0 2px 7px rgba(0,0,0,.48), inset 0 0 14px rgba(0,0,0,.42);
+}
+
+.btn-onln {
+    --button-accent: #50ffc5;
+    border-color: rgba(80,255,197,.55);
+    background: linear-gradient(115deg, rgba(5, 74, 67, .99), rgba(4, 24, 34, .99), rgba(6, 53, 61, .99));
+}
+.btn-toolbox {
+    --button-accent: #ff9b63;
+    border-color: rgba(255,155,99,.58);
+    background: linear-gradient(115deg, rgba(91, 39, 25, .99), rgba(32, 15, 24, .99), rgba(70, 28, 40, .99));
+}
+.btn-multi {
+    --button-accent: #ffe27a;
+    border-color: rgba(255,226,122,.58);
+    background: linear-gradient(115deg, rgba(83, 66, 22, .99), rgba(29, 25, 15, .99), rgba(70, 52, 20, .99));
+}
+
+#tempC {
+    border: 1px solid rgba(98, 230, 255, .65);
+    border-radius: 4px 10px 4px 10px;
+    background: linear-gradient(135deg, #102b49, #080e20);
+    color: #eaffff;
+    box-shadow: 0 0 12px rgba(58, 207, 255, .22), inset 0 1px rgba(255,255,255,.15);
+}
+
+body > h1:last-of-type {
+    color: #d9f6ff;
+    text-shadow: 0 0 9px rgba(62, 191, 255, .38), 0 2px 4px #000;
+}
+body > h1:last-of-type a {
+    color: #72eaff !important;
+    text-shadow: 0 0 8px rgba(68, 215, 255, .62);
+}
+
+@media screen and (max-width: 600px) {
+    #msgs { max-width: 96%; padding: 10px 12px; font-size: 19px; letter-spacing: .5px; }
+    #menu, #mods { width: 99%; padding: 14px 4px 20px; }
+    #menu::before, #mods::before { margin: -14px -4px 14px; }
+    #menu h1, #mods h1 { max-width: 96%; padding: 7px 12px; font-size: 16px; letter-spacing: 1.2px; }
+    .btn { max-width: 96%; }
+}
